@@ -1,0 +1,20 @@
+name: LINT THE NEW PYTHON CODE
+
+on: 
+ push:
+   branches: [ main ]
+   paths: 
+     - '**.py'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name : Install PIP
+        run: pip install ruff
+
+      - name: Run Linter
+        run: ruff check . --exit-zero

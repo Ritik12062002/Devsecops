@@ -10,16 +10,14 @@
 # action is a reusable unit of code that can be used in workflows. Actions can be created by anyone and shared with the community. They can be used to perform common tasks such as checking out code, setting up dependencies, or deploying applications.
 
 
- name: HELLO
+name: HELLO
 
- on:
-   workflow_dispatch:
+on:
+  workflow_dispatch:
 
-
-   jobs:
-    hello:
-      runs-on: ubuntu-latest
-
-      steps:
-       - name: Hello World
-         run: echo "Hello World"  
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello World
+        run: echo "Hello World"

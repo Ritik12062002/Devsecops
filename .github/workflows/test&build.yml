@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - 'python-app/**/*.py'
-      - 'python-app/requirements.txt'
+      - 'python-app/**'
+      - '.github/workflows/test&build.yml'
  
 
 jobs:

@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - '/python-app/**.py'
-      - /python-app/requirements.txt
+      - 'python-app/**/*.py'
+      - 'python-app/requirements.txt'
  
 
 jobs:
@@ -18,20 +18,20 @@ jobs:
 
     steps:
      - name: Checkout code
-       actions: actions/checkout@v4
+       uses: actions/checkout@v4
 
      - name: Setup Python
-       actions: actions/setup-python@v5
+       uses: actions/setup-python@v5
        with: 
          python-version: "3.12"
 
      - name: Install Python Dependencies
        run: |
-         pip install -r requirements.txt
+         pip install -r python-app/requirements.txt
 
      - name: Run tests
        run: |
-         pytest -v 
+         pytest -v python-app/
 
  # Job2 Build
   build:
@@ -42,16 +42,16 @@ jobs:
      
      steps:
       - name: Checkout code
-        actions: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Build application
         run: |
           mkdir -p build/
-          cp app.py build/
-          echo"Application build successfully."
+          cp python-app/app.py build/
+          echo "Application build successfully."
        
       - name: Upload Artifacts
-        actions: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: python application
           path: build/     

@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
 
-    setps:
+    steps:
      - name: Checkout code
        actions: actions/checkout@v4
 

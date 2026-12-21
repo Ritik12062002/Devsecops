@@ -1,0 +1,57 @@
+name: Test and Build Python App
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '/python-app/**.py'
+      - /python-app/requirements.txt
+ 
+
+jobs:
+  
+  test:
+    name: Run python Tests
+    runs-on: ubuntu-latest
+
+
+    setps:
+     - name: Checkout code
+       actions: actions/checkout@v4
+
+     - name: Setup Python
+       actions: actions/setup-python@v5
+       with: 
+         python-version: "3.12"
+
+     - name: Install Python Dependencies
+       run: |
+         pip install -r requirements.txt
+
+     - name: Run tests
+       run: |
+         pytest -v 
+
+ # Job2 Build
+   build:
+     name: Build Application
+     runs-on: ubuntu-latest
+    
+     needs: test
+     
+     steps:
+      - name: Checkout code
+        actions: actions/checkout@v4
+
+      - name: Build application
+        run: |
+          mkdir -p build/
+          cp app.py build/
+          echo"Application build successfully."
+       
+      - name: Upload Artifacts
+        actions: actions/upload-artifact@v4
+        with:
+          name: python application
+          path: build/     

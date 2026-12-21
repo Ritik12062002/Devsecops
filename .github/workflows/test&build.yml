@@ -34,7 +34,7 @@ jobs:
          pytest -v 
 
  # Job2 Build
-   build:
+  build:
      name: Build Application
      runs-on: ubuntu-latest
     

@@ -1,0 +1,58 @@
+name : Devsecops Security scan
+
+on:
+ push:
+   branches:[main]
+
+ pull_request:
+   branches:[main]
+
+workflow_dispatch:
+
+paths:
+  - 'python-app/**'
+  - '.github/workflows/security-scan.yml'
+
+
+
+jobs:
+  name: SAST SCAN
+  run-on: ubuntu-latest
+
+
+  steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Sonarqube Scan
+      uses: SonarSource/sonarqube-scan-action@v5
+      env: 
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      with:
+        args: >
+          -Dsonar.projectKey=Ritik12062002_Devsecops
+          -Dsonar.organization=ritik12062002
+          
+
+
+jobs:
+  name: SCA SCAN
+  runs-on: ubuntu-latest
+
+
+
+  setps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Trivy Filesystem scan
+      uses: aquasecurity/trivy-action@0.28.0
+      with:
+        scan-type: fs
+        scan-ref: .  
+        scanners: vul
+        severity: HIGH,CRITICAL
+        format: table
+        exit-code: '1'   
